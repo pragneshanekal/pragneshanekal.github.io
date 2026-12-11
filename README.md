@@ -1,38 +1,19 @@
-# Pragnesh Anekal — Personal Portfolio
+# pragneshanekal.github.io
 
-Personal portfolio site for [Pragnesh Anekal](https://pragneshanekal.github.io), a Data Engineer based in Boston, MA.
+My personal site. It's plain HTML, CSS and a little JS, with no build step, hosted on GitHub Pages.
 
-## Live Site
+The hero is a small interactive **Spark job readout**: a five-operator physical plan above a task timeline across six cores. Hover a plan node to inspect a stage or a task bar to inspect a task. Move across the timeline to scrub. Flip `spark.sql.adaptive.skewJoin.enabled` to see AQE split the skewed `customer_id = NULL` partition and finish the job earlier. The job data is generated deterministically in `js/hero.js`, so nothing is live.
 
-**[pragneshanekal.github.io](https://pragneshanekal.github.io)**
+```
+index.html        all sections
+css/style.css     design tokens (accent colour lives in --accent), layout
+js/hero.js        Spark plan + task timeline + readout
+js/main.js        project mini-diagrams, reveal-on-scroll, nav highlight
+assets/resume.pdf
+```
 
-## What's on the site
-
-- **About** — who I am and what drives me
-- **Experience** — work history at Staples, Northeastern University, ReVx Energy, and Datasol Innovative Labs
-- **Projects** — things I've built, updated as I ship more
-- **Skills** — animated skill bars across Data Engineering and AI Engineering, plus supporting tools
-- **Education** — MS at Northeastern, BE at BMS College of Engineering
-- **Passions** — what I'm into beyond the day job
-- **Writing** — articles I've written, with more to come
-
-## Tech
-
-Pure static site — single `index.html` with embedded CSS and vanilla JavaScript. No build step, no framework, no dependencies beyond Google Fonts.
-
-Interactive features:
-- Typing animation in the hero
-- Scroll-triggered reveal animations via IntersectionObserver
-- Animated skill progress bars
-- Active nav highlighting on scroll
-
-## Deployment
-
-Deployed automatically to GitHub Pages on every push to `main` via the GitHub Actions workflow in `.github/workflows/static.yml`.
-
-## Local preview
+Run it locally:
 
 ```bash
 python3 -m http.server 8000
-# then open http://localhost:8000
 ```

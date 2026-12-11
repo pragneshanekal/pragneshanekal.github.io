@@ -1,803 +1,222 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pragnesh Anekal — Portfolio</title>
-<meta name="description" content="Pragnesh Anekal — Data Engineer based in Boston, MA." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#0a0e1a;
-    --ink-2:#0d1320;
-    --line:#1c2740;
-    --line-2:#26344f;
-    --paper:#e8eef7;
-    --paper-dim:#9aa6bd;
-    --paper-mute:#5a6783;
-    --cyan:#7fd3ff;
-    --cyan-soft:rgba(127,211,255,.14);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  html,body{background:var(--ink);color:var(--paper);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .serif{font-family:"Newsreader",Georgia,serif}
-
-  /* ── GRAPH PAPER ── */
-  body{
-    background-image:
-      linear-gradient(var(--line) 1px,transparent 1px),
-      linear-gradient(90deg,var(--line) 1px,transparent 1px),
-      linear-gradient(rgba(28,39,64,.45) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(28,39,64,.45) 1px,transparent 1px);
-    background-size:160px 160px,160px 160px,32px 32px,32px 32px;
-    background-position:-1px -1px,-1px -1px,-1px -1px,-1px -1px;
-  }
-
-  /* ── FIXED CORNERS ── */
-  .titleblock{
-    position:fixed;top:0;left:0;z-index:50;
-    border:1px solid var(--line-2);border-top:none;border-left:none;
-    background:rgba(10,14,26,.88);backdrop-filter:blur(8px);
-    padding:10px 18px 10px 14px;display:flex;gap:18px;align-items:center;
-    font-size:11px;letter-spacing:.06em;
-  }
-  .titleblock .stamp{border:1px solid var(--cyan);color:var(--cyan);padding:2px 8px;border-radius:2px;font-size:10px;letter-spacing:.18em}
-  .titleblock .meta{color:var(--paper-mute);display:flex;gap:14px}
-  .titleblock .meta b{color:var(--paper);font-weight:500}
-  .sheetno{
-    position:fixed;right:0;bottom:0;z-index:50;
-    border:1px solid var(--line-2);border-right:none;border-bottom:none;
-    background:rgba(10,14,26,.88);backdrop-filter:blur(8px);
-    padding:8px 14px;font-size:11px;color:var(--paper-mute);letter-spacing:.06em;
-  }
-  .sheetno b{color:var(--paper)}
-
-  /* ── NAV ── */
-  .subnav{
-    position:fixed;top:41px;left:0;right:0;z-index:40;
-    background:rgba(10,14,26,.78);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-    display:flex;justify-content:center;gap:0;
-    font-size:11px;letter-spacing:.1em;
-  }
-  .subnav a{
-    color:var(--paper-mute);padding:7px 16px;
-    border-right:1px solid var(--line);
-    transition:color .18s,background .18s;
-  }
-  .subnav a:first-child{border-left:1px solid var(--line)}
-  .subnav a:hover,.subnav a.active{color:var(--cyan);background:var(--cyan-soft)}
-
-  /* ── SCROLL REVEAL ── */
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
-  .reveal.visible{opacity:1;transform:none}
-  .rd1{transition-delay:.07s}.rd2{transition-delay:.14s}.rd3{transition-delay:.21s}.rd4{transition-delay:.28s}
-
-  /* ── PAGE ── */
-  main{max-width:1240px;margin:0 auto;padding:110px 56px 120px;position:relative}
-
-  /* axis labels */
-  .axis-y{
-    position:absolute;left:8px;top:110px;bottom:120px;width:24px;
-    display:flex;flex-direction:column;justify-content:space-between;
-    color:var(--paper-mute);font-size:10px;letter-spacing:.1em;pointer-events:none;
-  }
-  .axis-y span{transform:rotate(-90deg);transform-origin:left top;white-space:nowrap;padding-top:14px}
-
-  /* ── SECTION HEADINGS ── */
-  section{padding:60px 0;border-bottom:1px dashed var(--line-2);position:relative}
-  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:32px}
-  .sec-num{font-size:11px;color:var(--paper-mute);letter-spacing:.18em;flex-shrink:0}
-  .sec-title{font-family:"Newsreader",serif;font-weight:400;font-size:36px;letter-spacing:-.01em;flex-shrink:0}
-  .sec-rule{flex:1;border-top:1px solid var(--line-2);transform:translateY(-4px)}
-  .sec-sub{font-size:11px;color:var(--paper-mute);letter-spacing:.12em;flex-shrink:0}
-
-  /* ── HERO ── */
-  .hero{position:relative;padding:32px 0 64px;border-bottom:1px dashed var(--line-2)}
-
-  .crosshair{position:absolute;width:18px;height:18px;pointer-events:none}
-  .crosshair::before,.crosshair::after{content:"";position:absolute;background:var(--cyan)}
-  .crosshair::before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%)}
-  .crosshair::after{top:50%;left:0;right:0;height:1px;transform:translateY(-50%)}
-  .ch-tl{top:-9px;left:-9px}.ch-tr{top:-9px;right:-9px}
-  .ch-bl{bottom:-9px;left:-9px}.ch-br{bottom:-9px;right:-9px}
-
-  .hero-tag{font-size:11px;letter-spacing:.18em;color:var(--cyan);margin-bottom:20px;display:flex;align-items:center;gap:10px}
-  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px var(--cyan-soft);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
-  h1.name{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(56px,9vw,128px);line-height:.92;letter-spacing:-.025em;margin:0 0 22px}
-  h1.name em{font-style:italic;color:var(--cyan)}
-
-  .hero-line{font-size:14px;color:var(--paper-dim);max-width:560px;line-height:1.65}
-  .cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-
-  /* contacts */
-  .contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-  .contacts a{
-    font-size:11px;letter-spacing:.06em;color:var(--paper-dim);
-    border:1px solid var(--line-2);padding:6px 12px;
-    display:inline-flex;gap:6px;align-items:center;
-    transition:border-color .18s,color .18s;
-  }
-  .contacts a:hover{border-color:var(--cyan);color:var(--paper)}
-  .contacts a.primary{border-color:var(--cyan);color:var(--cyan)}
-  .contacts a.primary:hover{background:var(--cyan-soft)}
-
-  /* ── ABOUT ── */
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-  .prose{font-family:"Newsreader",serif;font-size:18px;line-height:1.6;color:var(--paper)}
-  .prose p+p{margin-top:14px}
-  .prose .hl{background:linear-gradient(transparent 58%,var(--cyan-soft) 58%);padding:0 2px}
-
-  .schematic{border:1px solid var(--line-2);padding:16px;position:relative;min-height:280px;background:rgba(13,19,32,.45)}
-  .schematic .lbl{
-    position:absolute;top:-8px;left:12px;background:var(--ink);
-    padding:0 8px;font-size:10px;color:var(--paper-mute);letter-spacing:.12em;
-  }
-
-  /* ── EXPERIENCE ── */
-  .timeline{position:relative;padding-left:36px}
-  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:var(--line-2)}
-  .job{position:relative;padding:14px 0 30px}
-  .job::before{content:"";position:absolute;left:-32px;top:18px;width:9px;height:9px;background:var(--ink);border:1px solid var(--cyan);border-radius:50%}
-  .job-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--paper-mute);letter-spacing:.06em;margin-bottom:6px}
-  .job h3{font-family:"Newsreader",serif;font-weight:500;font-size:22px;letter-spacing:-.01em}
-  .job .co{color:var(--cyan);font-size:12px;margin:4px 0 12px;letter-spacing:.04em}
-  .job ul{list-style:none;padding:0;display:grid;gap:6px}
-  .job li{font-size:12.5px;color:var(--paper-dim);padding-left:18px;position:relative;line-height:1.6}
-  .job li::before{content:"›";position:absolute;left:0;top:-1px;color:var(--cyan)}
-  .job li b{color:var(--paper);font-weight:500}
-
-  /* ── PROJECTS ── */
-  .dag{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .node{
-    border:1px solid var(--line-2);padding:20px 20px 18px;position:relative;
-    background:rgba(13,19,32,.5);
-    transition:border-color .2s,transform .2s,box-shadow .2s;
-  }
-  .node:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
-  .node .pin{
-    position:absolute;top:-1px;left:-1px;
-    background:var(--cyan);color:var(--ink);
-    font-size:9px;letter-spacing:.1em;padding:2px 7px;font-weight:700;
-  }
-  .node h3{font-family:"Newsreader",serif;font-weight:500;font-size:20px;margin:8px 0 8px}
-  .node p{font-size:12.5px;color:var(--paper-dim);margin-bottom:14px;line-height:1.6}
-  .pipe{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--paper-mute);letter-spacing:.08em;flex-wrap:wrap}
-  .pipe span{padding:2px 6px;border:1px solid var(--line-2);border-radius:1px}
-  .pipe .arr{color:var(--cyan);border:none;padding:0;font-size:13px}
-  .node.dashed{border-style:dashed;opacity:.55}
-  .node.dashed:hover{border-color:var(--line-2);transform:none;box-shadow:none}
-  .node .source{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:10.5px;letter-spacing:.08em;color:var(--cyan);
-    margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2);
-    transition:color .15s;
-  }
-  .node .source:hover{color:var(--paper)}
-
-  /* project node with inline sneak-peek screenshot */
-  .node.has-peek{display:grid;grid-template-columns:1fr 170px;gap:24px;align-items:start}
-  .node.has-peek .node-body{min-width:0}
-  .peek{display:flex;flex-direction:column;gap:8px;position:relative}
-  .peek .peek-tag{
-    font-size:9.5px;letter-spacing:.16em;color:var(--cyan);
-    display:flex;justify-content:space-between;align-items:baseline;
-  }
-  .peek .peek-tag span:last-child{color:var(--paper-mute)}
-  .peek .frame{
-    border:1px solid var(--line-2);background:#000;
-    aspect-ratio:9/19.5;overflow:hidden;position:relative;
-    transition:border-color .2s;
-  }
-  .node.has-peek:hover .peek .frame{border-color:var(--cyan)}
-  .peek img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-  .peek .cap{
-    font-size:9.5px;letter-spacing:.14em;color:var(--paper-mute);
-    text-align:center;font-family:"JetBrains Mono",monospace;
-  }
-  @media (max-width:760px){
-    .node.has-peek{grid-template-columns:1fr}
-    .node.has-peek .peek{max-width:180px;margin:4px auto 0}
-  }
-
-  /* ── SKILLS ── */
-  .skills{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}
-  .skill-grp h4{font-size:11px;letter-spacing:.18em;color:var(--cyan);margin-bottom:16px;border-bottom:1px solid var(--line-2);padding-bottom:8px}
-  .sk{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin-bottom:14px;font-size:12px}
-  .sk .name-c{color:var(--paper)}
-  .sk .val{color:var(--paper-mute);font-size:10.5px;letter-spacing:.08em}
-  .sk .bar{grid-column:1/-1;height:4px;background:var(--line);position:relative;overflow:hidden}
-  .sk .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan);display:block;width:0%;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
-  .sk .bar::after{content:"";position:absolute;right:0;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
-
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{
-    font-size:11px;padding:4px 8px;border:1px solid var(--line-2);color:var(--paper-dim);
-    transition:border-color .15s,color .15s,transform .15s;cursor:default;
-  }
-  .chip:hover{border-color:var(--cyan);color:var(--paper);transform:translateY(-1px)}
-
-  /* ── EDUCATION ── */
-  .edu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .edu .node h3{font-size:17px}
-  .edu .node p{margin-bottom:0}
-
-  /* ── PASSIONS ── */
-  .passions-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
-  .panel{border:1px solid var(--line-2);padding:20px;position:relative;background:rgba(13,19,32,.5)}
-  .panel-head{
-    display:flex;justify-content:space-between;
-    font-size:10px;letter-spacing:.18em;color:var(--paper-mute);
-    margin-bottom:16px;border-bottom:1px dashed var(--line-2);padding-bottom:8px;
-  }
-  .panel-head .live{color:var(--warn)}
-
-  /* Map */
-  .map{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:radial-gradient(circle at 30% 50%,rgba(127,211,255,.05),transparent 60%);overflow:hidden}
-  .map svg{width:100%;height:100%;display:block}
-  .pin-lbl{
-    position:absolute;font-size:10px;color:var(--paper);letter-spacing:.06em;
-    background:var(--ink);padding:1px 5px;border:1px solid var(--cyan);
-    transform:translate(-50%,-130%);white-space:nowrap;
-  }
-
-  /* Sparkline */
-  .spark{display:flex;align-items:center;gap:10px;font-size:10px;color:var(--paper-mute);letter-spacing:.08em;margin-top:12px}
-  .spark svg{flex:1;height:28px}
-
-  /* Reading */
-  .book{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
-  .book-cover{
-    width:54px;height:78px;flex-shrink:0;
-    background:linear-gradient(135deg,#3a4a6b,#1c2740);
-    border:1px solid var(--line-2);
-    display:flex;align-items:center;justify-content:center;
-    text-align:center;font-family:"Newsreader",serif;font-size:8.5px;
-    line-height:1.15;color:var(--paper);padding:6px;font-style:italic;
-  }
-  .book-cover.c22{background:linear-gradient(135deg,rgba(127,211,255,.18),#0a0e1a);border-color:var(--cyan)}
-  .book-info{flex:1;font-size:12px}
-  .book-info h5{font-family:"Newsreader",serif;font-weight:500;font-size:15px;line-height:1.2;margin-bottom:2px}
-  .book-info .author{color:var(--paper-mute);font-size:11px;margin-bottom:7px}
-  .progress{height:3px;background:var(--line);position:relative;margin-bottom:4px}
-  .progress i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan)}
-  .book-info .pct{font-size:10px;color:var(--paper-mute);letter-spacing:.06em}
-
-
-  /* ── WRITING ── */
-  .writing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .article{border-top:1px solid var(--line-2);padding-top:14px;display:flex;flex-direction:column;gap:8px;min-height:140px;transition:opacity .18s}
-  .article .src{font-size:10px;letter-spacing:.18em;color:var(--cyan)}
-  .article h4{font-family:"Newsreader",serif;font-weight:500;font-size:18px;line-height:1.25}
-  .article .read{font-size:11px;color:var(--paper-mute);margin-top:auto;letter-spacing:.04em;transition:color .15s}
-  .article:hover .read{color:var(--cyan)}
-  .article.dashed{border-top-style:dashed;opacity:.6}
-
-  /* ── TERMINAL ── */
-  .console{margin-top:64px;border:1px solid var(--line-2);padding:16px 18px;background:rgba(13,19,32,.55)}
-  .console .row{display:flex;gap:8px;margin-bottom:4px;font-size:12px}
-  .console .row:last-child{margin-bottom:0}
-  .console .pmt{color:var(--cyan);flex-shrink:0}
-  .console .out{color:var(--paper-mute)}
-  .console input{
-    background:transparent;border:none;color:var(--paper);
-    font:inherit;font-size:12px;outline:none;flex:1;caret-color:var(--cyan);
-  }
-  .console input::placeholder{color:var(--paper-mute);opacity:.6}
-
-  /* footer */
-  footer{text-align:center;font-size:11px;color:var(--paper-mute);letter-spacing:.1em;margin-top:48px;padding-bottom:64px}
-
-  /* ── RESPONSIVE ── */
-  @media (max-width:900px){
-    .grid-2,.dag,.skills,.edu,.passions-grid,.writing{grid-template-columns:1fr}
-    .passions-grid .span-2{grid-column:1}
-  }
-  @media (max-width:680px){
-    main{padding:100px 20px 100px}
-    h1.name{font-size:56px}
-    .axis-y{display:none}
-    .titleblock .meta{display:none}
-    .subnav{display:none}
-  }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pragnesh Anekal · Data Engineer</title>
+  <meta name="description" content="Pragnesh Anekal, Data Engineer. Spark and Databricks pipelines, Delta lakehouses, Unity Catalog governance and data quality." />
+  <meta property="og:title" content="Pragnesh Anekal · Data Engineer" />
+  <meta property="og:description" content="Spark pipelines, Delta lakehouses and data quality, measured in rows and minutes." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Crect x='6' y='9' width='12' height='4' rx='2' fill='%23f07b3f'/%3E%3Crect x='10' y='15' width='16' height='4' rx='2' fill='%23f07b3f' opacity='.65'/%3E%3Crect x='6' y='21' width='8' height='4' rx='2' fill='%23f07b3f' opacity='.4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<!-- ── FIXED CORNERS ── -->
-<div class="titleblock">
-  <div class="stamp">DWG · 001</div>
-  <div class="meta">
-    <span><b>SHEET</b> Portfolio.A</span>
-    <span><b>SCALE</b> 1:1</span>
-    <span><b>REV</b> 04/26</span>
-    <span><b>BY</b> P. ANEKAL</span>
-  </div>
-</div>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Primary">
+      <a class="brand" href="#top">pa<span class="caret">_</span></a>
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#education">education</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<!-- ── NAV ── -->
-<nav class="subnav" id="subnav">
-  <a href="#about">§01 about</a>
-  <a href="#experience">§02 experience</a>
-  <a href="#projects">§03 projects</a>
-  <a href="#skills">§04 skills</a>
-  <a href="#education">§05 education</a>
-  <a href="#passions">§06 off-hours</a>
-  <a href="#writing">§07 writing</a>
-</nav>
-
-<div class="sheetno">SHEET <b>1</b> OF 1 &nbsp;·&nbsp; <span style="color:var(--cyan)">●</span> LIVE</div>
-
-<main>
-  <!-- axis labels -->
-  <div class="axis-y">
-    <span>0.0 — INTRO</span>
-    <span>0.5 — WORK</span>
-    <span>1.0 — SELF</span>
-  </div>
-
-  <!-- ── HERO ── -->
-  <section class="hero">
-    <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
-    <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
-
-    <div class="hero-tag"><span class="dot"></span>&nbsp;AVAILABLE FOR NEW WORK &nbsp;·&nbsp; BOSTON, MA</div>
-    <h1 class="name">Pragnesh<br>Anekal<em>.</em></h1>
-    <p class="hero-line">
-      Data engineer building pipelines that move 50M+ events a day,
-      and AI agents that quietly automate the boring parts.<span class="cursor"></span>
-    </p>
-
-    <div class="contacts">
-      <a class="primary" href="./Pragnesh_Resume.pdf" download>&#8595; resume.pdf</a>
-      <a href="mailto:pragneshanekal@gmail.com">@ pragneshanekal@gmail.com</a>
-      <a href="tel:+16173961388">&#9990; +1-617-396-1388</a>
-      <a href="https://linkedin.com/in/pragnesh-anekal" target="_blank" rel="noopener">in/ linkedin</a>
-      <a href="https://github.com/pragneshanekal" target="_blank" rel="noopener">&#9651; github</a>
-    </div>
-  </section>
-
-  <!-- ── ABOUT ── -->
-  <section id="about">
-    <div class="sec-head reveal">
-      <span class="sec-num">§ 01</span>
-      <h2 class="sec-title">About</h2>
-      <span class="sec-rule"></span>
-      <span class="sec-sub">FIG. 01.A</span>
-    </div>
-
-    <div class="grid-2">
-      <div class="prose reveal rd1">
-        <p>I'm a 27-year-old data engineer in <span class="hl">Boston, MA</span>. At Staples I work with the ad team to build attribution pipelines — telling the story of how vendor ads on our sites translate into real returns.</p>
-        <p>What pulls me forward is the new shape of AI tooling: building and shipping has never been this fast. If it can be wired together, I want to wire it.</p>
-        <p class="serif" style="font-style:italic;color:var(--paper-mute);font-size:15px;margin-top:20px">— signed, somewhere between SQL and a Sunday Warriors game.</p>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <p class="tag"><span class="dot"></span>data engineer · boston, ma</p>
+        <h1>Pragnesh Anekal</h1>
+        <p class="lede">I build Spark pipelines and lakehouses that stay fast, cheap and correct at a hundred million events a day.</p>
+        <p class="sub">Data Engineer II at Staples. I work across PySpark, Databricks, Delta, Unity Catalog and Snowflake: medallion architectures, shuffle-aware tuning, data quality checks, and lately AI agents that sit on top of the data.</p>
+        <div class="ctas">
+          <a class="btn primary" href="mailto:pragneshanekal@gmail.com">Get in touch</a>
+          <a class="btn" href="assets/resume.pdf">Résumé (PDF)</a>
+          <a class="btn" href="https://github.com/pragneshanekal" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/pragnesh-anekal" rel="noopener">LinkedIn</a>
+        </div>
       </div>
 
-      <!-- "SELF" block diagram -->
-      <div class="schematic reveal rd2">
-        <span class="lbl">FIG. 01.A — SELF, BLOCK DIAGRAM</span>
-        <svg viewBox="0 0 400 280" width="100%" height="100%" style="display:block">
-          <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" fill="#7fd3ff"/>
-            </marker>
-          </defs>
-          <g fill="none" stroke="#26344f" stroke-width="1">
-            <rect x="10" y="20" width="90" height="34"/>
-            <rect x="10" y="74" width="90" height="34"/>
-            <rect x="10" y="128" width="90" height="34"/>
-            <rect x="10" y="182" width="90" height="34"/>
-            <rect x="160" y="100" width="90" height="60" stroke="#7fd3ff"/>
-            <rect x="310" y="40" width="80" height="34"/>
-            <rect x="310" y="100" width="80" height="34"/>
-            <rect x="310" y="160" width="80" height="34"/>
-            <rect x="310" y="220" width="80" height="34"/>
-          </g>
-          <g stroke="#7fd3ff" stroke-width="1" fill="none" marker-end="url(#arr)">
-            <path d="M100 37 L160 120"/>
-            <path d="M100 91 L160 128"/>
-            <path d="M100 145 L160 138"/>
-            <path d="M100 199 L160 148"/>
-            <path d="M250 130 L310 57"/>
-            <path d="M250 130 L310 117"/>
-            <path d="M250 130 L310 177"/>
-            <path d="M250 130 L310 237"/>
-          </g>
-          <g font-family="JetBrains Mono" font-size="9" fill="#9aa6bd">
-            <text x="55" y="42" text-anchor="middle">coffee</text>
-            <text x="55" y="96" text-anchor="middle">curiosity</text>
-            <text x="55" y="150" text-anchor="middle">data</text>
-            <text x="55" y="204" text-anchor="middle">good music</text>
-            <text x="205" y="135" text-anchor="middle" fill="#7fd3ff">PRAGNESH</text>
-            <text x="350" y="62" text-anchor="middle">pipelines</text>
-            <text x="350" y="122" text-anchor="middle">agents</text>
-            <text x="350" y="182" text-anchor="middle">essays</text>
-            <text x="350" y="242" text-anchor="middle">jump shots</text>
-          </g>
+      <figure class="job card" aria-label="Interactive Spark job readout">
+        <figcaption class="job-head">
+          <span class="mono label">SPARK JOB · daily_ad_attribution</span>
+          <span class="mono status" id="job-status">running</span>
+        </figcaption>
+        <svg id="job-svg" viewBox="0 0 640 330" role="img" aria-labelledby="job-title job-desc">
+          <title id="job-title">Spark job: query plan and task timeline</title>
+          <desc id="job-desc">A five-operator query plan above a task timeline across six executor cores. One task in the aggregate stage is a skewed straggler; enabling adaptive skew handling splits it.</desc>
         </svg>
-      </div>
-    </div>
-  </section>
+        <dl class="readout mono" id="readout"></dl>
+        <div class="job-foot">
+          <button class="toggle mono" id="aqe" aria-pressed="false">
+            <span class="sw" aria-hidden="true"></span>
+            spark.sql.adaptive.skewJoin.enabled = <b id="aqe-val">false</b>
+          </button>
+          <span class="hint mono">hover stages · scrub the timeline</span>
+        </div>
+      </figure>
+    </section>
 
-  <!-- ── EXPERIENCE ── -->
-  <section id="experience">
-    <div class="sec-head reveal">
-      <span class="sec-num">§ 02</span>
-      <h2 class="sec-title">Experience</h2>
-      <span class="sec-rule"></span>
-      <span class="sec-sub">TIMELINE · 2020 → NOW</span>
-    </div>
+    <section class="stats wrap" aria-label="Highlights">
+      <div><b>100M+</b><span>ad events / day through my Spark jobs</span></div>
+      <div><b>−50%</b><span>storage + compute after the Delta migration</span></div>
+      <div><b>−75%</b><span>PySpark runtime from join &amp; partition tuning</span></div>
+      <div><b>200+</b><span>prompts / week to the ads AI agent I built</span></div>
+    </section>
 
-    <div class="timeline">
-      <div class="job reveal rd1">
-        <div class="job-meta"><span>JAN 2025 — PRESENT</span><span>FRAMINGHAM, MA</span></div>
-        <h3>Data Engineer II</h3>
-        <div class="co">Staples</div>
-        <ul>
-          <li>Built attribution pipelines matching ad impressions/clicks → sales — <b>50M+ events/day</b> across 15+ marketing channels.</li>
-          <li>Unity Catalog + Delta Tables with Liquid Clustering for governance, query perf, and scalability.</li>
-          <li>Reprocessing workflows for late-arriving data via versioning + incremental upserts — <b>99.5% accuracy</b>.</li>
-          <li>PySpark tuning (broadcast joins, repartition, cache) — <b>+30% perf, −20% cost</b>.</li>
-          <li>SCD-2 in Snowflake with atomic upserts via staging tables — drift-resilient historical reporting.</li>
-          <li>Automated quality checks + monitoring — <b>99% pipeline uptime</b>, −85% data discrepancies.</li>
-        </ul>
+    <!-- ABOUT -->
+    <section class="wrap section" id="about">
+      <h2 class="sec"><span class="mono q">SELECT * FROM</span> about</h2>
+      <div class="about card">
+        <p>I like the part of data engineering where the details matter: why a join shuffles, which partition is skewed, what the file layout does to a scan, and which check would have caught a bad load before it reached a dashboard.</p>
+        <p>I treat data quality, lineage and access control as part of the pipeline rather than an afterthought, and I care about cost as much as runtime. Before Staples I built telemetry ETL and dimensional models for an EV fleet. I came to software from electrical engineering, so I still think in systems.</p>
       </div>
-      <div class="job reveal rd2">
-        <div class="job-meta"><span>SEP 2024 — DEC 2025</span><span>BOSTON, MA</span></div>
-        <h3>Graduate Teaching Assistant</h3>
-        <div class="co">Northeastern University</div>
-        <ul>
-          <li>Big Data, Intelligence &amp; Analytics — labs on LangGraph multi-agents, RAG pipelines, eval. <b>30+ students</b>.</li>
-          <li>Data Management &amp; Database Design — SQL, normalization, dimensional modeling. <b>70+ students</b>.</li>
-        </ul>
-      </div>
-      <div class="job reveal rd3">
-        <div class="job-meta"><span>AUG 2021 — SEP 2022</span><span>BANGALORE, IN</span></div>
-        <h3>Data Engineer</h3>
-        <div class="co">ReVx Energy</div>
-        <ul>
-          <li>Battery telemetry from <b>100+ EVs</b> via IoT → S3 → Redshift; <b>5M+ records/day</b>.</li>
-          <li>Star-schema dimensional models — <b>−50% reporting query time</b>, 10+ dashboards.</li>
-          <li>Improved data consistency by <b>40%</b>, reduced query response time by <b>35%</b>.</li>
-        </ul>
-      </div>
-      <div class="job reveal rd4">
-        <div class="job-meta"><span>DEC 2020 — JUN 2021</span><span>BANGALORE, IN</span></div>
-        <h3>Software Engineer</h3>
-        <div class="co">Datasol Innovative Labs</div>
-        <ul>
-          <li>ETL for airline cockpit data — 200+ data points across 50+ aircraft, <b>+95% data quality</b>.</li>
-          <li>Multi-threaded Linux firmware scheduling — <b>+30% efficiency, −25% latency</b>.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── PROJECTS ── -->
-  <section id="projects">
-    <div class="sec-head reveal">
-      <span class="sec-num">§ 03</span>
-      <h2 class="sec-title">Projects</h2>
-      <span class="sec-rule"></span>
-      <span class="sec-sub">DAG · 2 OF N</span>
-    </div>
-
-    <div class="dag">
-      <div class="node reveal rd1">
-        <span class="pin">001</span>
-        <h3>Automated Expense Tracking Agent</h3>
-        <p>MCP-powered agent that pulls daily transactions from Gmail, classifies them, logs to Notion, and syncs shared costs to Splitwise. Killed a 30-min weekly chore.</p>
-        <div class="pipe">
-          <span>gmail</span><span class="arr">→</span>
-          <span>langgraph</span><span class="arr">→</span>
-          <span>classifier</span><span class="arr">→</span>
-          <span>notion</span><span class="arr">→</span>
-          <span>splitwise</span>
+    <!-- SKILLS -->
+    <section class="wrap section" id="skills">
+      <h2 class="sec"><span class="mono q">SELECT * FROM</span> skills</h2>
+      <div class="skills">
+        <div class="card">
+          <h3 class="mono label">LANGUAGES &amp; PROCESSING</h3>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>PySpark</li><li>Spark SQL</li><li>Kafka</li><li>Airflow</li><li>dbt</li><li>C / C++</li></ul>
+        </div>
+        <div class="card">
+          <h3 class="mono label">LAKEHOUSE &amp; WAREHOUSE</h3>
+          <ul class="chips"><li>Databricks</li><li>Delta Lake</li><li>Unity Catalog</li><li>Snowflake</li><li>Redshift</li><li>BigQuery</li><li>Cassandra</li><li>ElastiCache</li></ul>
+        </div>
+        <div class="card">
+          <h3 class="mono label">CLOUD &amp; TOOLING</h3>
+          <ul class="chips"><li>Azure</li><li>AWS</li><li>GCP</li><li>Azure DevOps CI/CD</li><li>Git</li><li>Power BI</li><li>Claude Code</li><li>Codex</li></ul>
         </div>
       </div>
-      <div class="node has-peek reveal rd2">
-        <div class="node-body">
-          <span class="pin">002</span>
-          <h3>AdaptiveDailyOS</h3>
-          <p>iOS app that acts as a personal AI coach — you log what actually happened each day, and a Sunday planner agent rolls it up, sets next week's targets, and adapts the plan as reality drifts.</p>
-          <div class="pipe">
-            <span>log progress</span><span class="arr">→</span>
-            <span>sunday planner</span><span class="arr">→</span>
-            <span>weekly targets</span><span class="arr">→</span>
-            <span>adapt</span>
-          </div>
-          <a class="source" href="https://github.com/pragneshanekal/AdaptiveDailyOS" target="_blank" rel="noopener">→ github.com/pragneshanekal/AdaptiveDailyOS</a>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="wrap section" id="experience">
+      <h2 class="sec"><span class="mono q">SELECT * FROM</span> experience <span class="mono q">ORDER BY</span> start <span class="mono q">DESC</span></h2>
+      <ol class="timeline">
+        <li class="card xp">
+          <div class="xp-meta mono"><span>Feb 2026 — present</span><span>Boston, MA</span></div>
+          <h3>Data Engineer II <span class="at">· Staples</span></h3>
+          <ul class="bullets">
+            <li>Daily PySpark and Spark SQL pipelines that attribute <b>10M+ transactions/day</b> to <b>100M+</b> Staples Ads events, partitioned to prune scans and limit join shuffle. They feed Power BI dashboards and AI agents.</li>
+            <li>Migrated raw ADLS Parquet into Delta bronze/silver/gold and set up Unity Catalog with access control, lineage and PII protection. ETL runtime fell <b>20%</b> and storage and compute costs fell <b>50%</b>.</li>
+            <li>Built a Databricks AI agent that recommends ad campaigns and audiences from engagement and purchase data. It's used by 10+ Ads team members at <b>200+ prompts/week</b>.</li>
+            <li>Built version-controlled agent skills on Databricks and Snowflake for pipeline debugging and code review, cutting typical dev task time by <b>75%</b>.</li>
+          </ul>
+          <ul class="chips sm"><li>PySpark</li><li>Delta</li><li>Unity Catalog</li><li>Snowflake</li><li>Azure DevOps</li></ul>
+        </li>
+        <li class="card xp">
+          <div class="xp-meta mono"><span>Jan 2025 — Jun 2025</span><span>Boston, MA</span></div>
+          <h3>Data Engineer Co-op <span class="at">· Staples</span></h3>
+          <ul class="bullets">
+            <li>Built Databricks Spark jobs for a new <b>100M+ events/day</b> feed and the Power BI market-share dashboard the advertising team plans campaigns with.</li>
+            <li>Cut a PySpark workflow's runtime by <b>75%</b> by tuning distributed joins and partitioning to minimize cross-node shuffle.</li>
+          </ul>
+          <ul class="chips sm"><li>Databricks</li><li>Spark</li><li>Power BI</li></ul>
+        </li>
+        <li class="card xp">
+          <div class="xp-meta mono"><span>Aug 2021 — Sep 2022</span><span>Bangalore, IN</span></div>
+          <h3>Software Engineer (Data) <span class="at">· ReVx Energy</span></h3>
+          <ul class="bullets">
+            <li>ETL pipelines ingesting vehicle GPS, battery SOC, charging and fault-code telemetry into Redshift via S3, Lambda and Glue at <b>5M+ records/day</b>.</li>
+            <li>Designed the end-to-end dimensional model in Redshift, with idempotent loads and backfill procedures, powering fleet performance analytics.</li>
+          </ul>
+          <ul class="chips sm"><li>AWS Glue</li><li>Lambda</li><li>Redshift</li><li>Python</li></ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="wrap section" id="projects">
+      <h2 class="sec"><span class="mono q">SELECT * FROM</span> projects</h2>
+      <div class="projects">
+        <article class="card proj">
+          <div class="flow" data-flow="Debezium CDC,Kafka,Airflow,dbt,DuckDB"></div>
+          <p class="mono label">STREAMING · CDC</p>
+          <h3>Payroll event streaming pipeline</h3>
+          <p>CDC events through Kafka with Debezium-style envelopes and idempotent upserts, so replayed or duplicate events load exactly once. The Kimball star schema in dbt has 55 tests, and an incremental fact table reprocesses 3.3% per run instead of 100%.</p>
+          <ul class="chips sm"><li>Kafka</li><li>dbt</li><li>Airflow</li><li>DuckDB</li></ul>
+          <p class="links mono"><a href="https://clair-advance-risk.netlify.app" rel="noopener">live ↗</a><a href="https://github.com/pragneshanekal/clair-ae-demo" rel="noopener">github ↗</a></p>
+        </article>
+        <article class="card proj">
+          <div class="flow" data-flow="20 sources,Registry,Loader,Warehouse,Attribution"></div>
+          <p class="mono label">ATTRIBUTION · MODELING</p>
+          <h3>Attribution without a join key</h3>
+          <p>An end-to-end DTC analytics warehouse for when the biggest demand driver is unclickable and retail sales have no customer record. One registry loads 20 sources with idempotency built in. The pipeline rebuilds from empty in about 90 seconds.</p>
+          <ul class="chips sm"><li>Python</li><li>SQL</li><li>dbt</li><li>BigQuery</li></ul>
+          <p class="links mono"><a href="https://github.com/pragneshanekal/gruns-de-demo" rel="noopener">github ↗</a></p>
+        </article>
+        <article class="card proj">
+          <div class="flow" data-flow="Install events,DuckDB SQL,Wilson 95% CI,hold / ship"></div>
+          <p class="mono label">TELEMETRY · DECISIONS</p>
+          <h3>Update rollout check</h3>
+          <p>Should an update on 5% of PCs ship to everyone? Install telemetry is grouped by hardware and driver, and each group's failure rate gets a Wilson interval. The verdict is <i>hold</i>, <i>ship</i> or <i>too few</i>. Data checks gate publishing, and the same logic is also written in KQL.</p>
+          <ul class="chips sm"><li>DuckDB</li><li>SQL</li><li>KQL</li><li>Python</li></ul>
+          <p class="links mono"><a href="https://github.com/pragneshanekal/update-rollout-insights" rel="noopener">github ↗</a></p>
+        </article>
+        <article class="card proj">
+          <div class="flow" data-flow="Capture,Challenge,Confirm,Action plan"></div>
+          <p class="mono label">AI · HUMAN-IN-THE-LOOP</p>
+          <h3>Field audit intelligence</h3>
+          <p>An AI assistant for franchise site audits. It challenges thin notes with clarifying questions and proposes findings tied to quoted evidence. High-severity findings go to a human, and every model call and decision lands in an audit trail.</p>
+          <ul class="chips sm"><li>Next.js</li><li>LLMs</li><li>Evals</li><li>Vercel</li></ul>
+          <p class="links mono"><a href="https://github.com/pragneshanekal/field-audit-intelligence" rel="noopener">github ↗</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="wrap section" id="education">
+      <h2 class="sec"><span class="mono q">SELECT * FROM</span> education</h2>
+      <div class="edu">
+        <div class="card">
+          <div class="xp-meta mono"><span>Sep 2023 — Dec 2025</span><span>GPA 3.88</span></div>
+          <h3>M.S. Computer Software Engineering</h3>
+          <p class="at">Northeastern University · Boston, MA</p>
+          <ul class="chips sm"><li>TA · Big Data &amp; Analytics</li><li>TA · Database Design</li></ul>
         </div>
-        <div class="peek">
-          <div class="peek-tag"><span>// SNEAK PEEK</span><span>FIG. 03.A</span></div>
-          <div class="frame"><img src="https://raw.githubusercontent.com/pragneshanekal/AdaptiveDailyOS/main/docs/screenshots/plan-details.png" alt="AdaptiveDailyOS — AI-generated plan details" loading="lazy"></div>
-          <span class="cap">plan · ai-generated</span>
-        </div>
-      </div>
-      <div class="node dashed reveal rd3">
-        <span class="pin" style="background:var(--line-2);color:var(--paper-mute)">WIP</span>
-        <h3>More projects shipping soon</h3>
-        <p>I'm always tinkering. New nodes will appear here as they ship.</p>
-        <div class="pipe"><span>tbd</span><span class="arr">→</span><span>tbd</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SKILLS ── -->
-  <section id="skills">
-    <div class="sec-head reveal">
-      <span class="sec-num">§ 04</span>
-      <h2 class="sec-title">Skills</h2>
-      <span class="sec-rule"></span>
-      <span class="sec-sub">BARS &amp; CHIPS</span>
-    </div>
-
-    <div class="skills">
-      <div class="skill-grp reveal rd1">
-        <h4>// Data Engineering</h4>
-        <div class="sk"><span class="name-c">PySpark / Spark SQL</span><span class="val">90 · expert</span><div class="bar"><i data-w="90"></i></div></div>
-        <div class="sk"><span class="name-c">Databricks</span><span class="val">88 · expert</span><div class="bar"><i data-w="88"></i></div></div>
-        <div class="sk"><span class="name-c">Snowflake</span><span class="val">82 · advanced</span><div class="bar"><i data-w="82"></i></div></div>
-        <div class="sk"><span class="name-c">SQL</span><span class="val">92 · expert</span><div class="bar"><i data-w="92"></i></div></div>
-        <div class="sk"><span class="name-c">Apache Airflow</span><span class="val">78 · advanced</span><div class="bar"><i data-w="78"></i></div></div>
-        <div class="sk"><span class="name-c">dbt</span><span class="val">72 · proficient</span><div class="bar"><i data-w="72"></i></div></div>
-      </div>
-
-      <div class="skill-grp reveal rd2">
-        <h4>// AI Engineering</h4>
-        <div class="sk"><span class="name-c">Python</span><span class="val">93 · expert</span><div class="bar"><i data-w="93"></i></div></div>
-        <div class="sk"><span class="name-c">LangGraph</span><span class="val">85 · advanced</span><div class="bar"><i data-w="85"></i></div></div>
-        <div class="sk"><span class="name-c">LangChain</span><span class="val">83 · advanced</span><div class="bar"><i data-w="83"></i></div></div>
-        <div class="sk"><span class="name-c">RAG Systems</span><span class="val">80 · advanced</span><div class="bar"><i data-w="80"></i></div></div>
-        <div class="sk"><span class="name-c">MCP</span><span class="val">80 · advanced</span><div class="bar"><i data-w="80"></i></div></div>
-        <div class="sk"><span class="name-c">OpenAI API</span><span class="val">78 · advanced</span><div class="bar"><i data-w="78"></i></div></div>
-      </div>
-
-      <div class="skill-grp reveal rd3">
-        <h4>// Databases &amp; Cloud</h4>
-        <div class="chips">
-          <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Oracle SQL</span>
-          <span class="chip">MS SQL Server</span><span class="chip">Redshift</span><span class="chip">AWS S3</span>
-          <span class="chip">Lambda</span><span class="chip">Glue</span><span class="chip">Azure ADF</span><span class="chip">ADLS</span>
-        </div>
-      </div>
-      <div class="skill-grp reveal rd4">
-        <h4>// Tools &amp; Languages</h4>
-        <div class="chips">
-          <span class="chip">Delta Lake</span><span class="chip">Unity Catalog</span><span class="chip">Docker</span>
-          <span class="chip">Git</span><span class="chip">Linux</span><span class="chip">FastAPI</span>
-          <span class="chip">Tableau</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
-          <span class="chip">scikit-learn</span><span class="chip">C++</span>
-          <span class="chip">Swift</span><span class="chip">SwiftUI</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── EDUCATION ── -->
-  <section id="education">
-    <div class="sec-head reveal">
-      <span class="sec-num">§ 05</span>
-      <h2 class="sec-title">Education</h2>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="edu">
-      <div class="node reveal rd1">
-        <span class="pin">M.S.</span>
-        <h3>Computer Software Engineering</h3>
-        <p style="font-size:11.5px;color:var(--paper-mute);margin-top:4px">Northeastern University · Sep 2023 → Dec 2025 · Boston, MA</p>
-        <p style="margin-top:10px">GPA <b style="color:var(--cyan)">3.87</b> / 4.0</p>
-      </div>
-      <div class="node reveal rd2">
-        <span class="pin">B.E.</span>
-        <h3>Electrical &amp; Electronics Engineering</h3>
-        <p style="font-size:11.5px;color:var(--paper-mute);margin-top:4px">BMS College of Engineering · Sep 2016 → Aug 2020 · Bangalore, IN</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── OFF-HOURS ── -->
-  <section id="passions">
-    <div class="sec-head reveal">
-      <span class="sec-num">§ 06</span>
-      <h2 class="sec-title">Off-hours</h2>
-      <span class="sec-rule"></span>
-      <span class="sec-sub">FIG. 06.A–B</span>
-    </div>
-
-    <div class="passions-grid">
-
-      <!-- TRAVEL MAP -->
-      <div class="panel reveal rd1">
-        <div class="panel-head"><span>FIG. 06.A — TRAVEL LOG</span><span>BOSTON ↔ BANGALORE</span></div>
-        <div class="map">
-          <svg viewBox="0 0 800 380" preserveAspectRatio="none">
-            <g fill="none" stroke="#26344f" stroke-width="1">
-              <!-- N America --><path d="M60 110 L160 80 L210 105 L240 160 L200 220 L120 220 L80 180 Z"/>
-              <!-- S America --><path d="M210 230 L260 230 L260 310 L230 350 L210 310 Z"/>
-              <!-- Europe --><path d="M380 90 L450 80 L470 130 L430 160 L390 145 Z"/>
-              <!-- Africa --><path d="M410 175 L480 170 L500 240 L460 320 L420 300 L400 240 Z"/>
-              <!-- Asia --><path d="M490 80 L660 70 L720 130 L700 200 L600 220 L520 200 L500 140 Z"/>
-              <!-- Australia --><path d="M650 270 L730 270 L740 320 L680 330 L650 305 Z"/>
-            </g>
-            <!-- Boston -->
-            <circle cx="200" cy="140" r="4" fill="#7fd3ff"/>
-            <circle cx="200" cy="140" r="9" fill="none" stroke="#7fd3ff"/>
-            <!-- Bangalore -->
-            <circle cx="600" cy="180" r="4" fill="#7fd3ff"/>
-            <circle cx="600" cy="180" r="9" fill="none" stroke="#7fd3ff"/>
-            <!-- flight path Boston ↔ Bangalore -->
-            <path d="M200 140 Q400 40 600 180" fill="none" stroke="#7fd3ff" stroke-width="1" stroke-dasharray="3 4"/>
-          </svg>
-          <div class="pin-lbl" style="left:25%;top:37%">BOSTON · home</div>
-          <div class="pin-lbl" style="left:75%;top:47%">BANGALORE · roots</div>
-        </div>
-        <div class="spark">
-          <span>FLIGHTS / YR</span>
-          <svg viewBox="0 0 200 28">
-            <polyline fill="none" stroke="#7fd3ff" stroke-width="1.2" points="0,20 25,18 50,22 75,12 100,16 125,8 150,14 175,6 200,10"/>
-            <circle cx="200" cy="10" r="2" fill="#7fd3ff"/>
-          </svg>
-          <span>&#8593; 2026</span>
+        <div class="card">
+          <div class="xp-meta mono"><span>Sep 2016 — Aug 2020</span><span>Bangalore, IN</span></div>
+          <h3>B.E. Electrical &amp; Electronics Engineering</h3>
+          <p class="at">BMS College of Engineering</p>
         </div>
       </div>
+    </section>
 
-      <!-- READING SHELF -->
-      <div class="panel reveal rd2">
-        <div class="panel-head"><span>FIG. 06.B — READING SHELF</span><span class="live">● NOW</span></div>
-        <div class="book">
-          <div class="book-cover c22">Catch-22</div>
-          <div class="book-info">
-            <h5>Catch-22</h5>
-            <div class="author">Joseph Heller</div>
-            <div class="progress"><i style="width:42%"></i></div>
-            <div class="pct">42% · ch. 18 · started apr 02</div>
-          </div>
-        </div>
-        <div class="book">
-          <div class="book-cover">Designing<br>Data-Intensive<br>Applications</div>
-          <div class="book-info">
-            <h5>Designing Data-Intensive Applications</h5>
-            <div class="author">Martin Kleppmann · finished</div>
-            <div class="progress"><i style="width:100%"></i></div>
-            <div class="pct">&#9733;&#9733;&#9733;&#9733;&#9733; · the bible</div>
-          </div>
-        </div>
-        <div class="book">
-          <div class="book-cover">Thinking,<br>Fast and Slow</div>
-          <div class="book-info">
-            <h5>Thinking, Fast and Slow</h5>
-            <div class="author">Daniel Kahneman · finished</div>
-            <div class="progress"><i style="width:100%"></i></div>
-            <div class="pct">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-          </div>
+    <!-- CONTACT -->
+    <section class="wrap section" id="contact">
+      <div class="contact card">
+        <p class="badge mono"><span class="dot"></span>open to conversations</p>
+        <h2>Got a pipeline that's slow, expensive, or quietly wrong?</h2>
+        <p>I'm happy to talk lakehouse design, Spark performance, data quality, or the projects above.</p>
+        <div class="ctas">
+          <a class="btn primary" href="mailto:pragneshanekal@gmail.com">pragneshanekal@gmail.com</a>
+          <a class="btn" href="https://linkedin.com/in/pragnesh-anekal" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/pragneshanekal" rel="noopener">GitHub</a>
         </div>
       </div>
+    </section>
+  </main>
 
-    </div>
-  </section>
+  <footer class="wrap foot mono">
+    <span>© 2026 Pragnesh Anekal</span>
+    <span>job succeeded · 0 failed tasks · plain HTML, CSS &amp; JS</span>
+  </footer>
 
-  <!-- ── WRITING ── -->
-  <section id="writing">
-    <div class="sec-head reveal">
-      <span class="sec-num">§ 07</span>
-      <h2 class="sec-title">Writing</h2>
-      <span class="sec-rule"></span>
-      <span class="sec-sub">GETTING BACK INTO IT</span>
-    </div>
-
-    <div class="writing">
-      <a class="article reveal rd1" href="https://www.adaface.com/blog/candidate-experience-surveys/" target="_blank" rel="noopener">
-        <span class="src">// ADAFACE</span>
-        <h4>Candidate Experience Surveys</h4>
-        <span class="read">read article →</span>
-      </a>
-      <a class="article reveal rd2" href="https://www.adaface.com/blog/chatgpt-for-recruitment/" target="_blank" rel="noopener">
-        <span class="src">// ADAFACE</span>
-        <h4>ChatGPT for Recruitment</h4>
-        <span class="read">read article →</span>
-      </a>
-      <div class="article dashed reveal rd3">
-        <span class="src">// COMING SOON</span>
-        <h4>More writing on the way</h4>
-        <span class="read">drafting in public soon</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── TERMINAL ── -->
-  <div class="console reveal" id="console">
-    <div class="row"><span class="pmt">~/portfolio $</span><span class="out">whoami</span></div>
-    <div class="row"><span class="out">pragnesh — data engineer · ai tinkerer · warriors fan · boston</span></div>
-    <div class="row"><span class="pmt">~/portfolio $</span><span class="out">cat motto.txt</span></div>
-    <div class="row"><span class="out">"if it can be built, i want to build it."</span></div>
-    <div class="row">
-      <span class="pmt">~/portfolio $</span>
-      <input id="cmd" placeholder="try: help, contact, books, projects" autocomplete="off" spellcheck="false" />
-    </div>
-    <div id="cmd-out"></div>
-  </div>
-
-  <footer>&#169; 2026 PRAGNESH ANEKAL &nbsp;·&nbsp; DRAFTED IN HTML &nbsp;·&nbsp; DEPLOYED ON GITHUB PAGES</footer>
-</main>
-
-<script>
-  /* ── SCROLL REVEAL ── */
-  (function(){
-    const obs = new IntersectionObserver(entries=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
-      });
-    },{threshold:.1,rootMargin:'0px 0px -30px 0px'});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  })();
-
-  /* ── SKILL BAR ANIMATION ── */
-  (function(){
-    const barObs = new IntersectionObserver(entries=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          e.target.style.width = e.target.dataset.w + '%';
-          barObs.unobserve(e.target);
-        }
-      });
-    },{threshold:.3});
-    document.querySelectorAll('.sk .bar i').forEach(b=>barObs.observe(b));
-  })();
-
-  /* ── NAV ACTIVE HIGHLIGHT ── */
-  (function(){
-    const links = document.querySelectorAll('.subnav a');
-    const sections = Array.from(document.querySelectorAll('main section[id]'));
-    window.addEventListener('scroll',()=>{
-      let current='';
-      sections.forEach(s=>{if(window.scrollY>=s.offsetTop-140)current=s.id});
-      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
-    },{passive:true});
-  })();
-
-  /* ── TERMINAL ── */
-  (function(){
-    const cmd = document.getElementById('cmd');
-    const out = document.getElementById('cmd-out');
-    const responses = {
-      help:     'commands: help · whoami · contact · books · projects · clear',
-      whoami:   'pragnesh anekal — data engineer @ staples · boston, ma',
-      contact:  'pragneshanekal@gmail.com · +1-617-396-1388',
-      books:    'now: catch-22 (42%) · last: designing data-intensive applications ★★★★★',
-      projects: '001 · expense-tracking-agent (mcp + langgraph + notion + splitwise)<br>002 · adaptive-daily-os (ios + ai coach · log → plan → adapt)',
-      clear:    '__clear__'
-    };
-    function addRow(text,prompt){
-      const d = document.createElement('div');
-      d.className = 'row';
-      if(prompt){
-        d.innerHTML = `<span class="pmt">~/portfolio $</span><span class="out">${text}</span>`;
-      } else {
-        d.innerHTML = `<span class="out" style="padding-left:2px">${text}</span>`;
-      }
-      out.appendChild(d);
-      d.scrollIntoView&&d.scrollIntoView({block:'nearest'});
-    }
-    cmd.addEventListener('keydown', e=>{
-      if(e.key!=='Enter') return;
-      const v = cmd.value.trim().toLowerCase();
-      if(!v) return;
-      addRow(v, true);
-      const r = responses[v];
-      if(r==='__clear__'){out.innerHTML='';cmd.value='';return}
-      addRow(r || `command not found: ${v} — try 'help'`, false);
-      cmd.value = '';
-    });
-  })();
-</script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
