@@ -162,6 +162,14 @@
       <h2 class="sec"><span class="mono q">SELECT * FROM</span> projects</h2>
       <div class="projects">
         <article class="card proj feature">
+          <div class="flow" data-flow="AWS CUR + GCP export,FOCUS model,Allocation,Invoice gate,Dashboards"></div>
+          <p class="mono label">FINOPS · RECONCILIATION</p>
+          <h3>Cloud cost reconciliation</h3>
+          <p>AWS and GCP billing exports unified into one FOCUS cost model that ties to every provider invoice at <b>$0.00</b>. GCP repeats its nested credits as separate lines, so the naive sum is off by <b>$268K</b>; the bridge explains every dollar of it. A month-close gate in Airflow blocks publishing when an invoice doesn't tie, and team-by-team differences against the legacy cost tool are each assigned a named cause before cutover.</p>
+          <ul class="chips sm"><li>dbt</li><li>DuckDB</li><li>Airflow</li><li>FOCUS</li><li>Evidence</li><li>GitHub Actions</li></ul>
+          <p class="links mono"><a href="https://cloud-cost-reconciliation.netlify.app" rel="noopener">live ↗</a><a href="https://github.com/pragneshanekal/cloud-cost-reconciliation" rel="noopener">github ↗</a></p>
+        </article>
+        <article class="card proj feature">
           <div class="flow" data-flow="Synthetic sources,dbt gold,Metadata layer,Metric compiler,MCP + chat"></div>
           <p class="mono label">AI · GOVERNED METRICS</p>
           <h3>Governed-metrics data agent</h3>
