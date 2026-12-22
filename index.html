@@ -177,6 +177,14 @@
           <ul class="chips sm"><li>dbt</li><li>DuckDB</li><li>TypeScript</li><li>MCP</li><li>Next.js</li><li>Claude</li></ul>
           <p class="links mono"><a href="https://merge-data-agent.vercel.app" rel="noopener">live ↗</a><a href="https://github.com/pragneshanekal/merge-data-agent" rel="noopener">github ↗</a></p>
         </article>
+        <article class="card proj feature">
+          <div class="flow" data-flow="Agent SQL,Column lineage,Decision model,Role policy,Masked rows"></div>
+          <p class="mono label">AI · DATA GOVERNANCE</p>
+          <h3>PII guardrail for data agents</h3>
+          <p>An MCP server that sits between a data agent and the warehouse. It traces each output column to its source, then allows it, masks it or denies the query based on the user's role. A decision model scores a fixed list of data types instead of generating text, so uncertain labels fall to the stricter category. On a separately written and labeled test set it caught all <b>108</b> free-text cells containing personal data, with 3 false alarms in 174 clean ones. It's a prototype: the SQL bypasses found in review are documented in the repo and still open.</p>
+          <ul class="chips sm"><li>Python</li><li>MCP</li><li>DuckDB</li><li>sqlglot</li><li>Gemini Decisions API</li><li>Evals</li></ul>
+          <p class="links mono"><a href="https://github.com/pragneshanekal/pii-guardrail-mcp" rel="noopener">github ↗</a></p>
+        </article>
         <article class="card proj">
           <div class="flow" data-flow="Debezium CDC,Kafka,Airflow,dbt,DuckDB"></div>
           <p class="mono label">STREAMING · CDC</p>
