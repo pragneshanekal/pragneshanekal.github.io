@@ -6,7 +6,7 @@
   <title>Pragnesh Anekal · Data Engineer</title>
   <meta name="description" content="Pragnesh Anekal, Data Engineer. Spark and Databricks pipelines, Delta lakehouses, Unity Catalog governance and data quality." />
   <meta property="og:title" content="Pragnesh Anekal · Data Engineer" />
-  <meta property="og:description" content="Spark pipelines, Delta lakehouses and data quality, measured in rows and minutes." />
+  <meta property="og:description" content="Data engineer in Boston. I build data pipelines and tinker with AI agents." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0a0a0b" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Crect x='6' y='9' width='12' height='4' rx='2' fill='%23f07b3f'/%3E%3Crect x='10' y='15' width='16' height='4' rx='2' fill='%23f07b3f' opacity='.65'/%3E%3Crect x='6' y='21' width='8' height='4' rx='2' fill='%23f07b3f' opacity='.4'/%3E%3C/svg%3E" />
@@ -39,8 +39,8 @@
       <div class="hero-copy">
         <p class="tag"><span class="dot"></span>data engineer · boston, ma</p>
         <h1>Pragnesh Anekal</h1>
-        <p class="lede">I build Spark pipelines and lakehouses that stay fast, cheap and correct at a hundred million events a day.</p>
-        <p class="sub">Data Engineer II at Staples. I work across PySpark, Databricks, Delta, Unity Catalog and Snowflake: medallion architectures, shuffle-aware tuning, data quality checks, and lately AI agents that sit on top of the data.</p>
+        <p class="lede">I build data pipelines that handle 100M+ ad events a day, and I spend a lot of time making them faster and cheaper.</p>
+        <p class="sub">I'm a data engineer on the Staples Ads team. My work is the data that tells advertisers whether their ads actually worked. Mostly Spark, Databricks and Snowflake, and lately a lot of AI agents on top of all that.</p>
         <div class="ctas">
           <a class="btn primary" href="mailto:pragneshanekal@gmail.com">Get in touch</a>
           <a class="btn" href="assets/resume.pdf">Résumé (PDF)</a>
@@ -80,8 +80,8 @@
     <section class="wrap section" id="about">
       <h2 class="sec"><span class="mono q">SELECT * FROM</span> about</h2>
       <div class="about card">
-        <p>I like the part of data engineering where the details matter: why a join shuffles, which partition is skewed, what the file layout does to a scan, and which check would have caught a bad load before it reached a dashboard.</p>
-        <p>I treat data quality, lineage and access control as part of the pipeline rather than an afterthought, and I care about cost as much as runtime. Before Staples I built telemetry ETL and dimensional models for an EV fleet. I came to software from electrical engineering, so I still think in systems.</p>
+        <p>I like figuring out why things are slow. Usually it's a join shuffling way more than it should, or one partition that's much bigger than the rest. I also like catching bad data before someone finds it in a dashboard.</p>
+        <p>I studied electrical engineering, then spent about a year at an EV startup in Bangalore working on vehicle data. After that I moved to Boston for my master's and joined Staples. Outside of work I'm usually tinkering with some side project, and a few of them are below.</p>
       </div>
     </section>
 
@@ -166,7 +166,7 @@
           <div class="flow" data-flow="AWS CUR + GCP export,FOCUS model,Allocation,Invoice gate,Dashboards"></div>
           <p class="mono label">FINOPS · RECONCILIATION</p>
           <h3>Cloud cost reconciliation</h3>
-          <p>AWS and GCP billing exports unified into one FOCUS cost model that ties to every provider invoice at <b>$0.00</b>. GCP repeats its nested credits as separate lines, so the naive sum is off by <b>$268K</b>; the bridge explains every dollar of it. A month-close gate in Airflow blocks publishing when an invoice doesn't tie, and team-by-team differences against the legacy cost tool are each assigned a named cause before cutover.</p>
+          <p>I wanted AWS and GCP bills in one place, with totals that match the actual invoices. They now match to <b>$0.00</b>. The tricky bit was GCP, which lists its credits twice, so just adding everything up puts you off by <b>$268K</b>. If an invoice doesn't match, Airflow won't let the month publish. I also compared it team by team with the legacy cost tool and tracked down a reason for each difference.</p>
           <ul class="chips sm"><li>dbt</li><li>DuckDB</li><li>Airflow</li><li>FOCUS</li><li>Evidence</li><li>GitHub Actions</li></ul>
           <p class="links mono"><a href="https://cloud-cost-reconciliation.netlify.app" rel="noopener">live ↗</a><a href="https://github.com/pragneshanekal/cloud-cost-reconciliation" rel="noopener">github ↗</a></p>
         </article>
@@ -174,7 +174,7 @@
           <div class="flow" data-flow="Synthetic sources,dbt gold,Metadata layer,Metric compiler,MCP + chat"></div>
           <p class="mono label">AI · GOVERNED METRICS</p>
           <h3>Governed-metrics data agent</h3>
-          <p>An internal data agent for a unified-API business that answers through governed metrics and a queryable metadata layer instead of guessing SQL against raw tables. Every answer shows the metric, its definition, the compiled SQL and the as-of date. The build refuses to publish when docs and data disagree. It's served through an MCP server and a Next.js chat app, and scores <b>26/26</b> on an eval graded against ground-truth SQL.</p>
+          <p>Let an AI agent write SQL on raw tables and it can give you a wrong answer that sounds right. So this one only uses metrics that are already defined, and it shows you the definition, the SQL and the date of the data every time. If the docs and the data don't agree, the build fails. You can use it through a chat app or MCP, and it got <b>26/26</b> on my eval, checked against ground-truth SQL.</p>
           <ul class="chips sm"><li>dbt</li><li>DuckDB</li><li>TypeScript</li><li>MCP</li><li>Next.js</li><li>Claude</li></ul>
           <p class="links mono"><a href="https://merge-data-agent.vercel.app" rel="noopener">live ↗</a><a href="https://github.com/pragneshanekal/merge-data-agent" rel="noopener">github ↗</a></p>
         </article>
@@ -182,7 +182,7 @@
           <div class="flow" data-flow="Agent SQL,Column lineage,Decision model,Role policy,Masked rows"></div>
           <p class="mono label">AI · DATA GOVERNANCE</p>
           <h3>PII guardrail for data agents</h3>
-          <p>An MCP server that sits between a data agent and the warehouse. It traces each output column to its source, then allows it, masks it or denies the query based on the user's role. A decision model scores a fixed list of data types instead of generating text, so uncertain labels fall to the stricter category. On a separately written and labeled test set it caught all <b>108</b> free-text cells containing personal data, with 3 false alarms in 174 clean ones. It's a prototype: the SQL bypasses found in review are documented in the repo and still open.</p>
+          <p>This sits between an AI agent and the warehouse so the agent can't just hand out personal data. It works out where each column came from, then shows it, masks it or blocks the query depending on who's asking. If it's not sure, it goes with the stricter option. On a test set that was written and labeled separately, it caught all <b>108</b> free-text cells with personal data and wrongly flagged 3 of the 174 clean ones. It's still a prototype. There are ways to get around it with SQL that I haven't fixed yet, and they're listed in the repo.</p>
           <ul class="chips sm"><li>Python</li><li>MCP</li><li>DuckDB</li><li>sqlglot</li><li>Gemini Decisions API</li><li>Evals</li></ul>
           <p class="links mono"><a href="https://github.com/pragneshanekal/pii-guardrail-mcp" rel="noopener">github ↗</a></p>
         </article>
@@ -190,7 +190,7 @@
           <div class="flow" data-flow="Debezium CDC,Kafka,Airflow,dbt,DuckDB"></div>
           <p class="mono label">STREAMING · CDC</p>
           <h3>Payroll event streaming pipeline</h3>
-          <p>CDC events through Kafka with Debezium-style envelopes and idempotent upserts, so replayed or duplicate events load exactly once. The Kimball star schema in dbt has 55 tests, and an incremental fact table reprocesses 3.3% per run instead of 100%.</p>
+          <p>Payroll changes streaming through Kafka. If the same event shows up twice, it still only counts once. The dbt side is a star schema with 55 tests, and each run only reprocesses 3.3% of the main table instead of all of it.</p>
           <ul class="chips sm"><li>Kafka</li><li>dbt</li><li>Airflow</li><li>DuckDB</li></ul>
           <p class="links mono"><a href="https://clair-advance-risk.netlify.app" rel="noopener">live ↗</a><a href="https://github.com/pragneshanekal/clair-ae-demo" rel="noopener">github ↗</a></p>
         </article>
@@ -198,7 +198,7 @@
           <div class="flow" data-flow="20 sources,Registry,Loader,Warehouse,Attribution"></div>
           <p class="mono label">ATTRIBUTION · MODELING</p>
           <h3>Attribution without a join key</h3>
-          <p>An end-to-end DTC analytics warehouse for when the biggest demand driver is unclickable and retail sales have no customer record. One registry loads 20 sources with idempotency built in. The pipeline rebuilds from empty in about 90 seconds.</p>
+          <p>How do you know what's driving sales when people can't click on your biggest channel, and retail never tells you who bought? This is my attempt at a warehouse for that. It pulls in 20 sources and rebuilds from scratch in about 90 seconds.</p>
           <ul class="chips sm"><li>Python</li><li>SQL</li><li>dbt</li><li>BigQuery</li></ul>
           <p class="links mono"><a href="https://github.com/pragneshanekal/gruns-de-demo" rel="noopener">github ↗</a></p>
         </article>
@@ -206,7 +206,7 @@
           <div class="flow" data-flow="Install events,DuckDB SQL,Wilson 95% CI,hold / ship"></div>
           <p class="mono label">TELEMETRY · DECISIONS</p>
           <h3>Update rollout check</h3>
-          <p>Should an update on 5% of PCs ship to everyone? Install telemetry is grouped by hardware and driver, and each group's failure rate gets a Wilson interval. The verdict is <i>hold</i>, <i>ship</i> or <i>too few</i>. Data checks gate publishing, and the same logic is also written in KQL.</p>
+          <p>An update is on 5% of PCs. Do you ship it to everyone? I group the installs by hardware and driver, look at how often each group fails, and call it <i>hold</i>, <i>ship</i> or <i>too few</i> to tell. The stats part is a Wilson interval, and I wrote the same logic in KQL too.</p>
           <ul class="chips sm"><li>DuckDB</li><li>SQL</li><li>KQL</li><li>Python</li></ul>
           <p class="links mono"><a href="https://github.com/pragneshanekal/update-rollout-insights" rel="noopener">github ↗</a></p>
         </article>
@@ -214,7 +214,7 @@
           <div class="flow" data-flow="Capture,Challenge,Confirm,Action plan"></div>
           <p class="mono label">AI · HUMAN-IN-THE-LOOP</p>
           <h3>Field audit intelligence</h3>
-          <p>An AI assistant for franchise site audits. It challenges thin notes with clarifying questions and proposes findings tied to quoted evidence. High-severity findings go to a human, and every model call and decision lands in an audit trail.</p>
+          <p>An AI assistant for people auditing franchise sites. If your notes are too thin it asks you questions, and anything it flags has to point to something you actually wrote. The serious stuff goes to a human, and every decision gets logged.</p>
           <ul class="chips sm"><li>Next.js</li><li>LLMs</li><li>Evals</li><li>Vercel</li></ul>
           <p class="links mono"><a href="https://github.com/pragneshanekal/field-audit-intelligence" rel="noopener">github ↗</a></p>
         </article>
@@ -242,26 +242,27 @@
     <!-- READS -->
     <section class="wrap section" id="reads">
       <h2 class="sec"><span class="mono q">SELECT * FROM</span> interesting reads</h2>
+      <p class="sec-note">Some interesting reads I dove into.</p>
       <ul class="reads">
         <li class="card read">
           <p class="mono label">Baseten · 2026</p>
           <h3><a href="https://www.baseten.co/blog/how-we-build-and-build-for-internal-agents-at-baseten/" rel="noopener">How we build (and build for) internal agents at Baseten</a></h3>
-          <p>Event-driven agents for sales and engineering teams, built on data centralized in their own warehouse and one API shared by people and agents.</p>
+          <p>How they built agents for their own sales and engineering teams. A lot of it comes down to getting your data in one place first.</p>
         </li>
         <li class="card read">
           <p class="mono label">Uber · 2021</p>
           <h3><a href="https://www.uber.com/ke/en/blog/real-time-exactly-once-ad-event-processing/" rel="noopener">Real-Time Exactly-Once Ad Event Processing with Apache Flink, Kafka, and Pinot</a></h3>
-          <p>How Uber counts ad clicks and impressions once each, with Kafka transactions, Flink checkpoints and Pinot upserts.</p>
+          <p>I work on ads data, so this one is close to home. It's how they make sure an ad click never gets counted twice.</p>
         </li>
         <li class="card read">
           <p class="mono label">OpenAI · 2026</p>
           <h3><a href="https://openai.com/index/harness-engineering/" rel="noopener">Harness engineering: leveraging Codex in an agent-first world</a></h3>
-          <p>A team ships a product with no hand-written code, and the engineering moves into the tooling, docs and rules around the agents.</p>
+          <p>A team built a whole product without writing any of the code by hand. It's about what engineers end up doing instead.</p>
         </li>
         <li class="card read">
           <p class="mono label">David Graeber, The Baffler · 2014</p>
           <h3><a href="https://thebaffler.com/salvos/whats-the-point-if-we-cant-have-fun" rel="noopener">What’s the Point If We Can’t Have Fun?</a></h3>
-          <p>An essay on why animals play, and whether play for its own sake is a basic principle of nature.</p>
+          <p>It's about why animals play, and maybe they just do it for fun.</p>
         </li>
       </ul>
     </section>
@@ -270,8 +271,8 @@
     <section class="wrap section" id="contact">
       <div class="contact card">
         <p class="badge mono"><span class="dot"></span>open to conversations</p>
-        <h2>Got a pipeline that's slow, expensive, or quietly wrong?</h2>
-        <p>I'm happy to talk lakehouse design, Spark performance, data quality, or the projects above.</p>
+        <h2>Got a slow pipeline?</h2>
+        <p>Or just want to talk data, AI or one of the reads above? Send me a message.</p>
         <div class="ctas">
           <a class="btn primary" href="mailto:pragneshanekal@gmail.com">pragneshanekal@gmail.com</a>
           <a class="btn" href="https://linkedin.com/in/pragnesh-anekal" rel="noopener">LinkedIn</a>
@@ -283,7 +284,7 @@
 
   <footer class="wrap foot mono">
     <span>© 2026 Pragnesh Anekal</span>
-    <span>job succeeded · 0 failed tasks · plain HTML, CSS &amp; JS</span>
+    <span>plain HTML, CSS &amp; JS</span>
   </footer>
 
   <script src="js/hero.js" defer></script>
