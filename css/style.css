@@ -212,6 +212,15 @@ h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
 .edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .edu .at { margin: 4px 0 0; }
 
+.reads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.read { position: relative; }
+.read:hover { border-color: var(--accent-line); }
+.read h3 { margin: 6px 0 8px; }
+.read h3 a { text-decoration: none; }
+.read h3 a::after { content: ""; position: absolute; inset: 0; } /* whole card is the link */
+.read:hover h3 a { color: var(--accent); }
+.read > p:not(.label) { color: var(--muted); margin: 0; font-size: 15px; }
+
 .contact { text-align: center; padding: 48px 24px; border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--panel)); }
 .contact h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em; margin: 16px auto 10px; max-width: 22ch; }
 .contact p { color: var(--muted); margin: 0; }
@@ -236,7 +245,7 @@ h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
 }
 @media (max-width: 680px) {
   .nav ul { display: none; }
-  .projects, .edu { grid-template-columns: 1fr; }
+  .projects, .edu, .reads { grid-template-columns: 1fr; }
   .readout { grid-template-columns: repeat(2, 1fr); }
   .sec .q { display: none; }
   .lede { font-size: 18px; }
